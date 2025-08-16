@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Nexus</title>
+     <link rel="icon" type="image/png" href="https://placehold.co/32x32/312e81/ffffff?text=N">
+    <!--
+      Loading the Inter font from Google Fonts for a clean, modern look.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!--
+      Tailwind CSS provides all the styling utilities needed for a responsive design
+      without writing a single line of custom CSS.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .login-link {
+    color: blue;
+    text-decoration: underline;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body class="font-[Inter] bg-gray-50 text-gray-800 antialiased">
+
+    <!--
+      This is the main container for the login card. It uses a flexbox layout
+      to center the card both horizontally and vertically on the page.
+    -->
+    <div class="flex min-h-screen items-center justify-center p-4 sm:p-6 lg:p-8">
+        <!--
+          The login card itself. It's a responsive card with rounded corners, a shadow,
+          and a light background. On smaller screens, the card expands to fill more of the viewport.
+        -->
+        <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-lg sm:p-10 md:p-12">
+            <!-- Logo/Branding -->
+            <div class="flex flex-col items-center mb-6">
+                <a href="#" class="text-3xl font-bold text-indigo-600">Nexus</a>
+                <h1 class="mt-4 text-2xl font-bold text-gray-900">Log in to your account</h1>
+            </div>
+
+            <!-- Login Form -->
+            <form action="#" method="POST" class="space-y-6" id="loginForm">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                           placeholder="you@example.com">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input id="password" name="password" type="password" autocomplete="current-password" required
+                               class="block w-full pr-10 px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                               placeholder="••••••••">
+                        <!--
+                          This button is for toggling password visibility. It's positioned
+                          absolutely inside the input container.
+                        -->
+                        <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-sm leading-5 text-gray-400 focus:outline-none">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path id="eye-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path id="eye-closed" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.875a10 10 0 01-3.75 0 9.97 9.97 0 01-4.7-1.125A10 10 0 014 12c.168-1.558.627-3.048 1.348-4.385l4.375-4.375a1 1 0 011.414 0l4.375 4.375a10 10 0 011.125 4.7z" />
+                                <path d="M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-.168 1.558-.627 3.048-1.348 4.385l-4.375 4.375a1 1 0 01-1.414 0L6.72 16.385a10 10 0 01-1.125-4.7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="remember-me" name="remember-me" type="checkbox"
+                               class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-900">Remember me</label>
+                    </div>
+
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500">
+                            Forgot your password?
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit"
+                            class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300 ease-in-out">
+                        Sign in
+                    </button>
+                </div>
+            </form>
+
+            <!-- Sign Up Link -->
+            <p class="mt-8 text-center text-sm text-gray-600">
+                Don't have an account?
+                <!-- The href attribute has been updated to link to the sign-up page. -->
+               <a class="login-link" href="../signup page/index.html">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+<script>
+    // This part handles the password visibility toggle
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    const eyeOpen = document.getElementById('eye-open');
+    const eyeClosed = document.getElementById('eye-closed');
+
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', function (e) {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            eyeOpen.classList.toggle('hidden');
+            eyeClosed.classList.toggle('hidden');
+        });
+    }
+
+    // This part handles the form submission and login logic
+    const form = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInputField = document.getElementById("password");
+
+    if (form) {
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevents the form from submitting and refreshing the page
+
+            // Define the default credentials
+            const defaultEmail = "amenstech4@gmail.com";
+            const defaultPassword = "Admin";
+
+            // Get the user's entered values
+            const enteredEmail = emailInput.value;
+            const enteredPassword = passwordInputField.value;
+
+            // Check if the credentials match
+            if (enteredEmail === defaultEmail && enteredPassword === defaultPassword) {
+                // If the login is successful, redirect to the landing page
+                window.location.href = "../landing page/index.html";
+            } else {
+                // If the login fails, alert the user
+                alert("Invalid email or password. Please try again.");
+            }
+        });
+    }
+</script>
+</body>
+</html> 
